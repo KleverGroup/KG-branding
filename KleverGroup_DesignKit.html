@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klever Group — Design Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,400;0,600;1,400&family=Newsreader:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark-ruby: #701215;
+    --crimson: #B62933;
+    --ink-black: #000000;
+    --off-white: #F8F6F4;
+    --ivory: #FFFFE3;
+    --pure-white: #FFFFFF;
+
+    --font-primary: 'DM Sans', sans-serif;
+    --font-secondary: 'Newsreader', serif;
+  }
+
+  body {
+    background: var(--off-white);
+    font-family: var(--font-primary);
+    color: var(--ink-black);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 40px 120px;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--dark-ruby);
+    padding: 80px 64px;
+    margin-bottom: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: var(--crimson);
+    opacity: 0.18;
+    border-radius: 50%;
+  }
+  .cover-label {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    opacity: 0.7;
+    margin-bottom: 20px;
+  }
+  .cover-title {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 52px;
+    line-height: 1.05;
+    color: var(--pure-white);
+    margin-bottom: 8px;
+  }
+  .cover-title em {
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .cover-sub {
+    font-family: var(--font-primary);
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--ivory);
+    opacity: 0.75;
+    margin-top: 24px;
+  }
+  .cover-brandmark {
+    position: absolute;
+    bottom: 40px; right: 56px;
+    text-align: center;
+    opacity: 0.5;
+  }
+  .cover-brandmark .k {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 32px;
+    color: var(--pure-white);
+    display: block;
+    line-height: 1;
+  }
+  .cover-brandmark .diamond {
+    display: block;
+    width: 12px; height: 12px;
+    background: var(--pure-white);
+    transform: rotate(45deg);
+    margin: 4px auto 0;
+  }
+
+  /* SECTION HEADERS */
+  .section {
+    margin-bottom: 72px;
+  }
+  .section-label {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dark-ruby);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--ink-black);
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding-bottom: 16px;
+  }
+
+  /* COLOUR PALETTE */
+  .colour-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .swatch {
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .swatch-block {
+    height: 80px;
+    position: relative;
+  }
+  .swatch-block.bordered {
+    border: 1px solid rgba(0,0,0,0.12);
+  }
+  .swatch-info {
+    padding: 10px 0 0;
+  }
+  .swatch-name {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-black);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .swatch-hex {
+    font-family: monospace;
+    font-size: 11px;
+    color: #666;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .swatch-role {
+    font-size: 10px;
+    color: #999;
+    display: block;
+  }
+
+  /* TYPOGRAPHY */
+  .type-specimen {
+    margin-bottom: 40px;
+    padding: 32px 36px;
+    background: var(--pure-white);
+    border-left: 3px solid var(--dark-ruby);
+  }
+  .type-meta {
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dark-ruby);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+  .type-demo-title {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 38px;
+    color: var(--ink-black);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .type-demo-headline {
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-size: 30px;
+    color: var(--ink-black);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .type-demo-subheading {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-black);
+    margin-bottom: 6px;
+  }
+  .type-demo-body {
+    font-family: var(--font-primary);
+    font-weight: 400;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.65;
+    max-width: 520px;
+  }
+  .type-scale {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 36px;
+    background: var(--ivory);
+  }
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .type-row-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #999;
+    width: 100px;
+    flex-shrink: 0;
+  }
+  .t-xs { font-size: 11px; }
+  .t-sm { font-size: 13px; }
+  .t-base { font-size: 14px; }
+  .t-md { font-size: 16px; }
+  .t-lg { font-size: 20px; }
+  .t-xl { font-size: 26px; }
+  .t-2xl { font-size: 36px; }
+  .t-3xl { font-family: var(--font-secondary); font-style: italic; font-size: 42px; line-height:1; }
+
+  /* LOGO USAGE */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .logo-panel {
+    padding: 48px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 160px;
+  }
+  .logo-panel-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+  .bg-ruby { background: var(--dark-ruby); }
+  .bg-black { background: var(--ink-black); }
+  .bg-white { background: var(--pure-white); }
+  .bg-ivory { background: var(--ivory); }
+  .bg-offwhite { background: var(--off-white); }
+  .col-white { color: var(--pure-white); }
+  .col-black { color: var(--ink-black); }
+
+  /* WORDMARK rendering */
+  .wordmark {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+  }
+  .wordmark .klever {
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-size: 30px;
+  }
+  .wordmark.sm { font-size: 18px; }
+  .wordmark.sm .klever { font-size: 20px; }
+
+  .brandmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .brandmark .bk {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .brandmark .bd {
+    width: 10px; height: 10px;
+    transform: rotate(45deg);
+  }
+
+  /* SPACING */
+  .spacing-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    margin-bottom: 24px;
+  }
+  .space-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+  .space-block {
+    background: var(--crimson);
+    width: 100%;
+    opacity: 0.6;
+  }
+  .space-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .space-value {
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--dark-ruby);
+  }
+
+  /* COMPONENTS */
+  .component-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .component-panel {
+    background: var(--pure-white);
+    padding: 32px 28px;
+  }
+  .component-panel-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dark-ruby);
+    margin-bottom: 20px;
+  }
+
+  /* BUTTONS */
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--dark-ruby); color: var(--pure-white); }
+  .btn-secondary { background: transparent; color: var(--dark-ruby); border: 1.5px solid var(--dark-ruby); }
+  .btn-ghost { background: transparent; color: var(--ink-black); border: 1.5px solid var(--ink-black); }
+  .btn-crimson { background: var(--crimson); color: var(--pure-white); }
+  .btn-dark { background: var(--ink-black); color: var(--pure-white); }
+  .btn-sm { padding: 8px 16px; font-size: 11px; }
+  .btn-lg { padding: 16px 36px; font-size: 13px; }
+
+  /* INPUTS */
+  .input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .input-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #555; }
+  .input {
+    font-family: var(--font-primary);
+    font-size: 14px;
+    padding: 11px 14px;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    background: var(--pure-white);
+    color: var(--ink-black);
+    outline: none;
+    width: 100%;
+  }
+  .input:focus { border-color: var(--dark-ruby); }
+  .input-error { border-color: var(--crimson); }
+  .input-hint { font-size: 11px; color: #888; }
+  .input-hint.err { color: var(--crimson); }
+
+  /* BADGES / TAGS */
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .badge-ruby { background: var(--dark-ruby); color: var(--pure-white); }
+  .badge-crimson { background: var(--crimson); color: var(--pure-white); }
+  .badge-outline { background: transparent; border: 1px solid var(--ink-black); color: var(--ink-black); }
+  .badge-ivory { background: var(--ivory); color: var(--ink-black); border: 1px solid rgba(0,0,0,0.1); }
+  .badge-black { background: var(--ink-black); color: var(--pure-white); }
+
+  /* CARDS */
+  .card {
+    background: var(--pure-white);
+    padding: 28px;
+    position: relative;
+  }
+  .card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dark-ruby);
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--ink-black);
+  }
+  .card-body { font-size: 13px; color: #555; line-height: 1.6; }
+  .card-accent { border-left: 4px solid var(--dark-ruby); }
+  .card-dark { background: var(--ink-black); }
+  .card-dark .card-label { color: var(--crimson); }
+  .card-dark .card-title { color: var(--pure-white); }
+  .card-dark .card-body { color: rgba(255,255,255,0.6); }
+  .card-ruby { background: var(--dark-ruby); }
+  .card-ruby .card-label { color: var(--ivory); opacity: 0.7; }
+  .card-ruby .card-title { color: var(--pure-white); }
+  .card-ruby .card-body { color: rgba(255,255,255,0.65); }
+
+  /* DIAMOND PATTERN */
+  .pattern-demo {
+    width: 100%;
+    height: 120px;
+    background-color: var(--off-white);
+    background-image:
+      radial-gradient(circle at 0% 50%, var(--ink-black) 6px, transparent 6px),
+      radial-gradient(circle at 100% 50%, var(--ink-black) 6px, transparent 6px),
+      radial-gradient(circle at 50% 0%, var(--ink-black) 6px, transparent 6px),
+      radial-gradient(circle at 50% 100%, var(--ink-black) 6px, transparent 6px);
+    background-size: 48px 48px;
+    background-position: 0 0;
+    opacity: 0.12;
+  }
+  .pattern-wrap {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .pattern-wrap .pattern-demo { opacity: 1; }
+  .pattern-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 8px;
+  }
+
+  /* BRAND ICONS */
+  .icons-row {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 32px;
+    background: var(--pure-white);
+    margin-bottom: 16px;
+  }
+  .brand-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .icon-k {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .icon-suit {
+    font-size: 14px;
+    line-height: 1;
+  }
+  .icon-label { font-size: 9px; color: #aaa; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    margin: 56px 0;
+  }
+
+  /* MESSAGING PILLARS */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .pillar {
+    padding: 28px 32px;
+    background: var(--pure-white);
+  }
+  .pillar-title-plain {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 18px;
+    color: var(--ink-black);
+  }
+  .pillar-title-italic {
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--dark-ruby);
+  }
+  .pillar-body {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.65;
+    margin-top: 8px;
+  }
+
+  /* SLOGANS */
+  .slogan-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .slogan-item {
+    padding: 20px 32px;
+    background: var(--pure-white);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .slogan-item:nth-child(1) { background: var(--dark-ruby); }
+  .slogan-item:nth-child(1) .slogan-text { color: var(--pure-white); }
+  .slogan-item:nth-child(2) { background: var(--ink-black); }
+  .slogan-item:nth-child(2) .slogan-text { color: var(--ivory); }
+  .slogan-text {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 20px;
+    color: var(--ink-black);
+  }
+  .slogan-text em {
+    font-family: var(--font-secondary);
+    font-style: italic;
+  }
+  .slogan-num {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    opacity: 0.35;
+    width: 20px;
+    flex-shrink: 0;
+  }
+
+  /* TONE BLOCK */
+  .tone-block {
+    background: var(--dark-ruby);
+    padding: 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tone-block::after {
+    content: '◆';
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    color: var(--crimson);
+    opacity: 0.15;
+  }
+  .tone-quote {
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-size: 24px;
+    color: var(--pure-white);
+    line-height: 1.45;
+    max-width: 520px;
+  }
+  .tone-attr {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    opacity: 0.6;
+    margin-top: 16px;
+  }
+
+  /* FOOTER */
+  .kit-footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left { font-size: 11px; color: #aaa; }
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-wordmark {
+    font-family: var(--font-primary);
+    font-weight: 200;
+    font-size: 16px;
+    color: var(--dark-ruby);
+  }
+  .footer-wordmark em {
+    font-family: var(--font-secondary);
+    font-style: italic;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-label">Klever Group — Brand Design System</div>
+    <div class="cover-title">Design <em>Kit</em></div>
+    <div class="cover-title" style="font-size:28px; opacity:0.55; margin-top:4px;">for Claude</div>
+    <div class="cover-sub">Colours · Typography · Spacing · Components · Brand Elements · Voice</div>
+    <div class="cover-brandmark">
+      <span class="k">k</span>
+      <span class="diamond"></span>
+    </div>
+  </div>
+
+  <!-- COLOUR PALETTE -->
+  <div class="section">
+    <div class="section-label">01 — Colour</div>
+    <div class="section-title">Colour palette</div>
+    <div class="colour-grid">
+      <div class="swatch">
+        <div class="swatch-block" style="background:#701215;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Dark Ruby</span>
+          <span class="swatch-hex">#701215</span>
+          <span class="swatch-role">Primary brand</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#B62933;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Crimson</span>
+          <span class="swatch-hex">#B62933</span>
+          <span class="swatch-role">Accent</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#000000;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Ink Black</span>
+          <span class="swatch-hex">#000000</span>
+          <span class="swatch-role">Foundation</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#F8F6F4;" class="bordered"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Off-white</span>
+          <span class="swatch-hex">#F8F6F4</span>
+          <span class="swatch-role">Background</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#FFFFE3; border:1px solid rgba(0,0,0,0.08);"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Ivory</span>
+          <span class="swatch-hex">#FFFFE3</span>
+          <span class="swatch-role">Accent warm</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#FFFFFF; border:1px solid rgba(0,0,0,0.08);"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Pure White</span>
+          <span class="swatch-hex">#FFFFFF</span>
+          <span class="swatch-role">Foundation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- colour usage note -->
+    <div style="margin-top:24px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px;">
+      <div style="background:var(--dark-ruby); padding:20px 24px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory);opacity:.7;margin-bottom:6px;">Primary</div>
+        <div style="color:var(--pure-white);font-size:13px;opacity:.85;">Dark Ruby dominates. Gives the identity its bold, distinctive presence.</div>
+      </div>
+      <div style="background:var(--pure-white); padding:20px 24px; border:1px solid rgba(0,0,0,0.06);">
+        <div style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-ruby);margin-bottom:6px;">Accents</div>
+        <div style="color:#333;font-size:13px;">Crimson + Ivory bring warmth and contrast without overpowering the core tone.</div>
+      </div>
+      <div style="background:var(--ink-black); padding:20px 24px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);margin-bottom:6px;">Foundation</div>
+        <div style="color:rgba(255,255,255,.7);font-size:13px;">Ink Black, Pure White, Off-White provide clarity and balance.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- TYPOGRAPHY -->
+  <div class="section">
+    <div class="section-label">02 — Typography</div>
+    <div class="section-title">Type system</div>
+
+    <div class="type-specimen">
+      <div class="type-meta">Full hierarchy — live preview</div>
+      <div class="type-demo-title">This is the title</div>
+      <div class="type-demo-headline">This is the headline</div>
+      <div class="type-demo-subheading">This is the subheading</div>
+      <div class="type-demo-body">This is the body copy. DM Sans Regular is the only font used for body text across all documents. Its simplicity ensures the brand remains approachable, contemporary, and grounded in clarity.</div>
+    </div>
+
+    <!-- type rules -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:32px;">
+      <div style="background:var(--pure-white);padding:24px 28px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dark-ruby);margin-bottom:14px;">DM Sans — Primary</div>
+        <div style="margin-bottom:10px;"><span style="font-size:11px;color:#888;display:block;margin-bottom:4px;">Extra Light 200 — Titles</span><span style="font-family:'DM Sans',sans-serif;font-weight:200;font-size:24px;">Display heading</span></div>
+        <div style="margin-bottom:10px;"><span style="font-size:11px;color:#888;display:block;margin-bottom:4px;">Regular 400 — Body</span><span style="font-family:'DM Sans',sans-serif;font-weight:400;font-size:15px;">Body copy text goes here.</span></div>
+        <div><span style="font-size:11px;color:#888;display:block;margin-bottom:4px;">SemiBold 600 — Subheadings</span><span style="font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;">SUBHEADING LABEL</span></div>
+      </div>
+      <div style="background:var(--ivory);padding:24px 28px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dark-ruby);margin-bottom:14px;">Newsreader 60pt Italic — Secondary</div>
+        <div style="margin-bottom:10px;"><span style="font-size:11px;color:#888;display:block;margin-bottom:4px;">Italic — Headlines</span><span style="font-family:'Newsreader',serif;font-style:italic;font-size:28px;">Strategic headline</span></div>
+        <div style="font-size:12px;color:#666;margin-top:16px;">Used for headlines only. Introduces elegance and movement. Pairs with DM Sans titles above it and body below.</div>
+      </div>
+    </div>
+
+    <!-- type scale -->
+    <div class="type-scale">
+      <div class="type-meta" style="margin-bottom:16px;">Type scale</div>
+      <div class="type-row"><span class="type-row-label">11px / xs</span><span class="t-xs">Caption, micro labels</span></div>
+      <div class="type-row"><span class="type-row-label">12px / sm</span><span class="t-sm">Helper text, tags</span></div>
+      <div class="type-row"><span class="type-row-label">14px / base</span><span class="t-base">Body copy default</span></div>
+      <div class="type-row"><span class="type-row-label">16px / md</span><span class="t-md">Large body / intro</span></div>
+      <div class="type-row"><span class="type-row-label">20px / lg</span><span class="t-lg" style="font-weight:200;">Section headings</span></div>
+      <div class="type-row"><span class="type-row-label">26px / xl</span><span class="t-xl" style="font-weight:200;">Page titles</span></div>
+      <div class="type-row"><span class="type-row-label">36px / 2xl</span><span class="t-2xl" style="font-weight:200;">Hero titles</span></div>
+      <div class="type-row"><span class="type-row-label">42px / 3xl</span><span class="t-3xl">Display headlines</span></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- LOGO USAGE -->
+  <div class="section">
+    <div class="section-label">03 — Logo</div>
+    <div class="section-title">Logo on colour</div>
+    <div class="logo-grid">
+      <div class="logo-panel bg-offwhite">
+        <div class="wordmark col-black"><span class="klever">klever</span>group</div>
+        <span class="logo-panel-label" style="color:#666;">Off-white — primary light</span>
+      </div>
+      <div class="logo-panel bg-ruby">
+        <div class="wordmark col-white"><span class="klever">klever</span>group</div>
+        <span class="logo-panel-label col-white">Dark Ruby — primary dark</span>
+      </div>
+      <div class="logo-panel bg-black">
+        <div class="wordmark col-white"><span class="klever">klever</span>group</div>
+        <span class="logo-panel-label col-white">Ink Black</span>
+      </div>
+      <div class="logo-panel bg-ivory">
+        <div class="wordmark col-black"><span class="klever">klever</span>group</div>
+        <span class="logo-panel-label" style="color:#666;">Ivory</span>
+      </div>
+      <div class="logo-panel bg-white" style="border:1px solid rgba(0,0,0,0.06);">
+        <div class="wordmark col-black"><span class="klever">klever</span>group</div>
+        <span class="logo-panel-label" style="color:#666;">Pure White</span>
+      </div>
+      <div class="logo-panel" style="background:var(--crimson);">
+        <div class="wordmark col-white"><span class="klever">klever</span>group</div>
+        <span class="logo-panel-label col-white">Crimson — use sparingly</span>
+      </div>
+    </div>
+    <div style="margin-top:2px;display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+      <div class="logo-panel bg-ruby" style="gap:12px;">
+        <div style="text-align:center;">
+          <div style="font-family:'Newsreader',serif;font-style:italic;font-size:22px;color:var(--pure-white);">klever</div>
+          <div style="font-family:'DM Sans',sans-serif;font-weight:200;font-size:22px;color:var(--pure-white);">group</div>
+        </div>
+        <span class="logo-panel-label col-white">Stacked — secondary</span>
+      </div>
+      <div class="logo-panel bg-offwhite">
+        <div class="brandmark col-black">
+          <span class="bk">k</span>
+          <span class="bd" style="background:var(--ink-black);"></span>
+        </div>
+        <span class="logo-panel-label" style="color:#666;">Brandmark — icon only</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SPACING -->
+  <div class="section">
+    <div class="section-label">04 — Spacing</div>
+    <div class="section-title">Spacing scale</div>
+    <div style="background:var(--pure-white);padding:32px 28px;">
+      <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:4px;"></div>
+          <span class="space-value">4px</span>
+          <span class="space-label">xs</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:8px;"></div>
+          <span class="space-value">8px</span>
+          <span class="space-label">sm</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:12px;"></div>
+          <span class="space-value">12px</span>
+          <span class="space-label">—</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:16px;"></div>
+          <span class="space-value">16px</span>
+          <span class="space-label">md</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:24px;"></div>
+          <span class="space-value">24px</span>
+          <span class="space-label">lg</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:32px;"></div>
+          <span class="space-value">32px</span>
+          <span class="space-label">xl</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:40px;"></div>
+          <span class="space-value">40px</span>
+          <span class="space-label">2xl</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:56px;"></div>
+          <span class="space-value">56px</span>
+          <span class="space-label">3xl</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:64px;"></div>
+          <span class="space-value">64px</span>
+          <span class="space-label">4xl</span>
+        </div>
+        <div class="space-item" style="width:40px;">
+          <div class="space-block" style="height:80px;"></div>
+          <span class="space-value">80px</span>
+          <span class="space-label">5xl</span>
+        </div>
+      </div>
+      <div style="margin-top:24px;font-size:12px;color:#888;">Logo clearspace minimum: 28px. Logo minimum rendered size: 28px tall (horizontal) / 47px tall (stacked).</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- COMPONENTS -->
+  <div class="section">
+    <div class="section-label">05 — Components</div>
+    <div class="section-title">UI components</div>
+
+    <div class="component-grid">
+
+      <!-- Buttons -->
+      <div class="component-panel">
+        <div class="component-panel-label">Buttons</div>
+        <div class="btn-row" style="margin-bottom:16px;">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-ghost">Ghost</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:16px;">
+          <button class="btn btn-crimson">Crimson</button>
+          <button class="btn btn-dark">Dark</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm">Small</button>
+          <button class="btn btn-primary">Default</button>
+          <button class="btn btn-primary btn-lg">Large</button>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="component-panel">
+        <div class="component-panel-label">Badges & Tags</div>
+        <div class="badge-row" style="margin-bottom:12px;">
+          <span class="badge badge-ruby">Retainer</span>
+          <span class="badge badge-crimson">New</span>
+          <span class="badge badge-black">Active</span>
+          <span class="badge badge-ivory">Pending</span>
+          <span class="badge badge-outline">Draft</span>
+        </div>
+        <div style="margin-top:20px;">
+          <div class="component-panel-label" style="margin-bottom:12px;">Status indicators</div>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span style="width:8px;height:8px;border-radius:50%;background:#2ecc71;display:inline-block;"></span>Active</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--crimson);display:inline-block;"></span>At risk</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span style="width:8px;height:8px;border-radius:50%;background:#f39c12;display:inline-block;"></span>Pending</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span style="width:8px;height:8px;border-radius:50%;background:#aaa;display:inline-block;"></span>Inactive</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="component-panel">
+        <div class="component-panel-label">Form inputs</div>
+        <div class="input-group">
+          <label class="input-label">Client name</label>
+          <input class="input" type="text" placeholder="e.g. The Coffee Emporium" />
+        </div>
+        <div class="input-group">
+          <label class="input-label">Monthly retainer</label>
+          <input class="input input-error" type="text" value="$1,300" />
+          <span class="input-hint err">Below $3,000 minimum floor</span>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Contract status</label>
+          <select class="input" style="appearance:none;cursor:pointer;">
+            <option>Month-to-month</option>
+            <option>12-month</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="component-panel" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="component-panel-label">Cards</div>
+        <div class="card card-accent">
+          <div class="card-label">Growth strategy</div>
+          <div class="card-title">Q2 acquisition focus</div>
+          <div class="card-body">Sign 2–3 new clients at $5K+ per month. BD lead active with pipeline of 10+ qualified hospitality prospects.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Card variants row -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:2px;">
+      <div class="card" style="background:var(--pure-white);border:1px solid rgba(0,0,0,0.07);">
+        <div class="card-label">Revenue target</div>
+        <div class="card-title" style="font-size:30px;">$83K</div>
+        <div class="card-body">Monthly run rate required by Month 12</div>
+      </div>
+      <div class="card card-dark">
+        <div class="card-label">Current base</div>
+        <div class="card-title" style="font-size:30px;color:var(--pure-white);">$40–50K</div>
+        <div class="card-body">Monthly revenue — 18 active retainer clients</div>
+      </div>
+      <div class="card card-ruby">
+        <div class="card-label">Revenue gap</div>
+        <div class="card-title" style="font-size:30px;color:var(--ivory);">+$33–43K</div>
+        <div class="card-body">Additional monthly revenue required</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- BRAND ELEMENTS -->
+  <div class="section">
+    <div class="section-label">06 — Brand Elements</div>
+    <div class="section-title">Icons & patterns</div>
+
+    <div class="icons-row">
+      <div class="brand-icon">
+        <span class="icon-k">k</span>
+        <span class="icon-suit">♣</span>
+        <span class="icon-label">Clubs</span>
+      </div>
+      <div class="brand-icon">
+        <span class="icon-k" style="color:var(--dark-ruby);">k</span>
+        <span class="icon-suit" style="color:var(--dark-ruby);">♦</span>
+        <span class="icon-label">Diamond ★</span>
+      </div>
+      <div class="brand-icon">
+        <span class="icon-k">k</span>
+        <span class="icon-suit">♠</span>
+        <span class="icon-label">Spades</span>
+      </div>
+      <div class="brand-icon">
+        <span class="icon-k" style="color:var(--dark-ruby);">k</span>
+        <span class="icon-suit" style="color:var(--dark-ruby);">♥</span>
+        <span class="icon-label">Hearts</span>
+      </div>
+      <div style="width:1px;background:rgba(0,0,0,0.08);height:60px;"></div>
+      <div style="font-size:11px;color:#888;max-width:200px;line-height:1.6;">Diamond K is the primary icon. All four card-suit marks can be used as supporting brand elements throughout collateral.</div>
+    </div>
+
+    <!-- Diamond pattern -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+      <div>
+        <div style="background:var(--off-white);padding:32px;overflow:hidden;position:relative;height:120px;">
+          <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 16px,rgba(0,0,0,0.04) 16px,rgba(0,0,0,0.04) 17px),repeating-linear-gradient(-45deg,transparent,transparent 16px,rgba(0,0,0,0.04) 16px,rgba(0,0,0,0.04) 17px);"></div>
+        </div>
+        <div class="pattern-label" style="padding:8px 0;">Diamond grid — light</div>
+      </div>
+      <div>
+        <div style="background:var(--dark-ruby);padding:32px;overflow:hidden;position:relative;height:120px;">
+          <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 16px,rgba(255,255,255,0.06) 16px,rgba(255,255,255,0.06) 17px),repeating-linear-gradient(-45deg,transparent,transparent 16px,rgba(255,255,255,0.06) 16px,rgba(255,255,255,0.06) 17px);"></div>
+        </div>
+        <div class="pattern-label" style="padding:8px 0;">Diamond grid — dark</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- VOICE & MESSAGING -->
+  <div class="section">
+    <div class="section-label">07 — Voice</div>
+    <div class="section-title">Brand voice & messaging</div>
+
+    <!-- Tone of voice -->
+    <div class="tone-block" style="margin-bottom:2px;">
+      <div class="tone-quote">"Smart, creative, and reliable, with the sharpness of strategy and a touch of play."</div>
+      <div class="tone-attr">Tone of voice</div>
+    </div>
+
+    <!-- Slogans -->
+    <div class="slogan-stack" style="margin-bottom:32px;">
+      <div class="slogan-item">
+        <span class="slogan-num">01</span>
+        <span class="slogan-text">Smart. Seamless. <em>Klever</em></span>
+      </div>
+      <div class="slogan-item">
+        <span class="slogan-num" style="color:var(--ivory);">02</span>
+        <span class="slogan-text">Smart Moves. <em>Big Wins</em></span>
+      </div>
+      <div class="slogan-item">
+        <span class="slogan-num">03</span>
+        <span class="slogan-text">The Ace up your <em>Sleeve</em></span>
+      </div>
+    </div>
+
+    <!-- Messaging pillars -->
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-title-plain">Strategy that</div>
+        <div class="pillar-title-italic">Outsmarts</div>
+        <div class="pillar-body">We think several moves ahead. Strategies are sharp, intentional, and designed to outsmart the competition.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title-plain">Creative that</div>
+        <div class="pillar-title-italic">Converts</div>
+        <div class="pillar-body">Premium creativity isn't about looking good — it's about delivering results. Ideas blended with performance-driven design.</div>
+      </div>
+      <div class="pillar" style="background:var(--ivory);">
+        <div class="pillar-title-plain">Partnership over</div>
+        <div class="pillar-title-italic">Transaction</div>
+        <div class="pillar-body">We listen, collaborate, and stay invested in our clients' success long after the first move is made.</div>
+      </div>
+      <div class="pillar" style="background:var(--dark-ruby);">
+        <div class="pillar-title-plain" style="color:var(--pure-white);opacity:.8;">Clarity in a</div>
+        <div style="font-family:'Newsreader',serif;font-style:italic;font-size:20px;color:var(--ivory);">Noisy Market</div>
+        <div class="pillar-body" style="color:rgba(255,255,255,0.65);">We cut through with messages that are clear, compelling, and timeless.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="kit-footer">
+    <div class="footer-left">Klever Group Brand Design System · Confidential · v1.0 · May 2026</div>
+    <div class="footer-right">
+      <div class="footer-wordmark"><em>klever</em>group</div>
+      <span style="color:var(--dark-ruby);font-size:14px;">♦</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
